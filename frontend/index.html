@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MoodLearn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <header class="hero">
+    <div class="eyebrow">TODAY'S FORECAST</div>
+    <h1>How's the weather<br/>in your head right now?</h1>
+    <p class="sub">Pick what's true. MoodLearn shapes your notes and quiz around it — not the other way around.</p>
+  </header>
+
+  <section class="mood-panel" id="moodPanel"></section>
+
+  <div class="forecast-strip" id="forecastStrip"></div>
+
+  <section class="material-panel">
+    <div class="panel-head">
+      <h2>Bring your material</h2>
+    </div>
+
+    <div class="upload-row">
+      <label class="upload-btn" for="fileInput">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        Upload PDF or DOCX
+      </label>
+      <input type="file" id="fileInput" accept=".pdf,.docx" hidden />
+      <span id="fileStatus" class="file-status"></span>
+    </div>
+
+    <textarea id="materialInput" placeholder="...or paste your notes, textbook passage, or lecture transcript here"></textarea>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="genNotesBtn">
+        <span class="btn-label">Generate mood notes</span>
+      </button>
+      <button class="btn btn-secondary" id="genQuizBtn">
+        <span class="btn-label">Quiz me</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="result-panel" id="resultPanel" hidden>
+    <div class="panel-head">
+      <h2 id="resultTitle">Your notes</h2>
+      <span class="mood-chip" id="resultMoodChip"></span>
+    </div>
+    <div id="resultBody" class="result-body"></div>
+  </section>
+
+  <section class="log-panel">
+    <div class="panel-head">
+      <h2>Session log</h2>
+    </div>
+    <div id="sessionLog" class="session-log">
+      <div class="log-empty">No sessions yet. Your mood-vs-material history shows up here.</div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
