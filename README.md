@@ -1,66 +1,418 @@
-# MoodLearn — MVP
+# 🧠 MoodLearn
 
-Mood-adaptive study companion. You tell it how you're feeling, paste your
-material, and it reshapes notes (or a quiz) to fit that state — short and
-blunt when you're tired, calm and minimal when you're stressed, deep and
-detailed when you're focused.
+### A mood-adaptive AI study companion that changes **how you learn based on how you feel.**
 
-## What's here
+> **Your mood affects how you learn. MoodLearn adapts your study material to match it.**
 
+MoodLearn is an AI-powered learning companion designed around a simple idea: **the same study material doesn't work equally well in every mental state.**
+
+Instead of giving every learner the same type of notes and questions, MoodLearn lets you select your current mood and then adapts the learning experience accordingly.
+
+If you're **tired**, it keeps things short and simple.
+If you're **stressed**, it keeps the explanation calm and focused.
+If you're **focused**, it can provide deeper and more detailed learning material.
+
+---
+
+## 🎯 Why MoodLearn?
+
+Traditional study tools usually treat every learning session the same.
+
+MoodLearn takes a different approach:
+
+**Mood → Adaptation → Learning**
+
+You provide:
+
+* 🧠 Your current mood
+* 📚 The study material you want to learn
+
+MoodLearn then uses AI to generate learning content that matches your selected state.
+
+This can be useful for students who struggle to stay productive when their energy, focus, or emotional state changes throughout the day.
+
+---
+
+## ✨ What Can MoodLearn Do?
+
+### 📝 Mood-Adaptive Notes
+
+Paste your study material and MoodLearn generates notes according to your selected mood.
+
+The same topic can be presented differently depending on your current state.
+
+### 🧩 AI-Generated Quizzes
+
+Turn your study material into multiple-choice questions.
+
+The quiz difficulty and instructions are also adapted according to the selected mood.
+
+### ⚡ Instant Feedback
+
+Answer generated questions and receive immediate feedback, making the learning session more interactive.
+
+### 📊 Session Activity
+
+MoodLearn keeps an in-session record of the learning content you generated and when you generated it.
+
+> **Note:** This history currently resets when the page is reloaded because persistent storage has not yet been implemented.
+
+---
+
+## 🔄 How It Works
+
+```text
+       👤 Student
+           │
+           ▼
+    Select Current Mood
+           │
+           ▼
+     📚 Paste Material
+           │
+           ▼
+      🧠 MoodLearn
+           │
+           ▼
+    AI Mood Adaptation
+           │
+       ┌───┴────┐
+       ▼        ▼
+   📝 Notes   🧩 Quiz
+       │        │
+       └───┬────┘
+           ▼
+    🎯 Personalized
+       Learning
 ```
-moodlearn/
-  backend/     FastAPI service — talks to the Claude API
-  frontend/    Plain HTML/CSS/JS — no build step, no framework
+
+---
+
+## 💡 Example
+
+Imagine you need to study **Computer Networks**.
+
+### 😴 You're tired
+
+Instead of receiving a long explanation, MoodLearn can produce:
+
+* Short summaries
+* Key concepts
+* Simple explanations
+* Easier quiz questions
+
+### 😰 You're stressed
+
+The learning material can be structured to be:
+
+* Calm
+* Minimal
+* Focused
+* Less overwhelming
+
+### 🔥 You're focused
+
+MoodLearn can provide:
+
+* Deeper explanations
+* More detailed notes
+* Challenging questions
+* Greater conceptual depth
+
+**The topic stays the same. The learning experience changes.**
+
+---
+
+## 🏗️ Project Architecture
+
+MoodLearn uses a simple frontend-backend architecture:
+
+```text
+┌─────────────────────────────┐
+│          Frontend           │
+│      HTML / CSS / JavaScript│
+└─────────────┬───────────────┘
+              │
+              │ HTTP Requests
+              ▼
+┌─────────────────────────────┐
+│           Backend           │
+│           FastAPI           │
+└─────────────┬───────────────┘
+              │
+              ▼
+┌─────────────────────────────┐
+│        Claude API           │
+│      AI Content Generation  │
+└─────────────────────────────┘
 ```
 
-## Run it
+### Technology Stack
 
-**1. Backend**
+| Layer       | Technology                  |
+| ----------- | --------------------------- |
+| Frontend    | HTML, CSS, JavaScript       |
+| Backend     | Python, FastAPI             |
+| AI          | Anthropic Claude API        |
+| API Server  | Uvicorn                     |
+| Environment | Python `.env` configuration |
+
+---
+
+## 📁 Project Structure
+
+```text
+MoodLearn/
+│
+├── backend/
+│   ├── main.py
+│   ├── requirements.txt
+│   └── ...
+│
+├── frontend/
+│   ├── index.html
+│   ├── app.js
+│   └── ...
+│
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 🚀 Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/DevH18/MoodLearn.git
+cd MoodLearn
+```
+
+### 2. Set up the backend
 
 ```bash
 cd backend
-python3 -m venv venv && source venv/bin/activate    # optional but recommended
-pip install -r requirements.txt
+python3 -m venv venv
+```
 
+Activate the virtual environment.
+
+**Linux / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure your API key
+
+Create a `.env` file inside the `backend` directory and add your Anthropic API key.
+
+```env
+ANTHROPIC_API_KEY=your_api_key_here
+```
+
+⚠️ **Never commit your API key to GitHub.**
+
+### 4. Start the backend
+
+```bash
 uvicorn main:app --reload --port 8000
 ```
 
-Check it's alive: open http://localhost:8000/health — should return `{"status":"ok"}`.
-Interactive API docs: http://localhost:8000/docs
+The API should now be available at:
 
-**2. Frontend**
+```text
+http://localhost:8000
+```
 
-No build step — just open the file:
+### 5. Start the frontend
+
+Open a second terminal:
 
 ```bash
 cd frontend
-open index.html          # macOS
-# or: python3 -m http.server 5500   then visit http://localhost:5500
+python3 -m http.server 5500
 ```
 
-Pick a mood, paste some text, hit "Generate mood notes" or "Quiz me."
+Then open:
 
-## What's implemented (MVP scope)
+```text
+http://localhost:5500
+```
 
-- 6 mood states → each maps to a distinct instruction sent to Claude
-  (see `MOOD_INSTRUCTIONS` / `MOOD_QUIZ_DIFFICULTY` in `backend/main.py`)
-- Mood-adapted note generation from pasted text
-- Mood-adapted multiple-choice quiz generation with instant feedback
-- In-session log of what you generated and when (resets on page reload —
-  no database yet)
+### 6. Start learning
 
-## Not yet built (next steps, in rough priority order)
+1. Select your mood.
+2. Paste your study material.
+3. Generate mood-adapted notes.
+4. Generate a quiz.
+5. Test your understanding.
 
-1. **PDF upload** — right now you paste text. Add `PyMuPDF` in the backend
-   to accept file uploads and extract text server-side.
-2. **Persistence** — session log is in-memory JS only. Add Supabase/Firebase
-   (or even a local SQLite file) so history survives a reload.
-3. **Mood detection assist** — a quick 2-question check-in or a text
-   sentiment pass instead of manual mood selection.
-4. **Deploy** — backend to Render/Railway, frontend to Vercel/Netlify.
-   Swap the hardcoded `API_BASE` in `frontend/app.js` for the deployed URL.
+---
 
-## Security note
+## 🔐 Security
 
-Your Anthropic API key lives only in the backend `.env` — never put it in
-the frontend. The frontend only ever talks to your own backend.
+MoodLearn follows a basic but important security principle:
+
+### Your API key stays on the backend.
+
+The Anthropic API key should be stored in the backend `.env` file and **must never be exposed in frontend JavaScript or committed to GitHub**.
+
+The frontend communicates with the backend rather than directly exposing the API key.
+
+---
+
+## 🚧 Current Limitations
+
+MoodLearn is currently an **MVP**, so some features are intentionally not implemented yet.
+
+* PDF upload is not currently supported.
+* Learning history is not permanently stored.
+* Mood selection is currently manual.
+* The application has not yet been deployed as a production service.
+
+These limitations also define the next stage of development.
+
+---
+
+## 🔮 Future Improvements
+
+Potential improvements include:
+
+### 📄 PDF Learning
+
+Upload PDFs instead of manually copying and pasting text.
+
+### 💾 Persistent Learning History
+
+Store previous study sessions and mood patterns using a database such as SQLite, Firebase, or Supabase.
+
+### 🧠 Automatic Mood Detection
+
+Instead of manually selecting a mood, MoodLearn could estimate the learner's state through a short check-in or text-based sentiment analysis.
+
+### 📈 Learning Analytics
+
+Track:
+
+* Study sessions
+* Mood patterns
+* Quiz performance
+* Frequently studied topics
+* Learning progress
+
+### ☁️ Deployment
+
+Deploy the frontend and backend so the application can be accessed without running it locally.
+
+---
+
+## 🌱 Why This Project Matters
+
+MoodLearn explores a simple but important question:
+
+> **What if learning systems adapted to the learner instead of expecting the learner to adapt to the system?**
+
+Most educational applications focus on **what** a student should learn.
+
+MoodLearn experiments with **how that information should be presented depending on the learner's current state.**
+
+It combines:
+
+**Artificial Intelligence + Personalized Learning + Mood-Aware Interaction**
+
+to create a more flexible learning experience.
+
+---
+
+## 👥 Who Can Use MoodLearn?
+
+MoodLearn can be useful for:
+
+* 🎓 Students preparing for exams
+* 💻 Developers learning technical concepts
+* 📚 Self-learners
+* 🧑‍💻 People studying from large amounts of text
+* 📝 Anyone who wants AI-generated notes and quizzes adapted to their current state
+
+---
+
+## ⭐ What Makes It Different?
+
+MoodLearn is not simply another AI note generator.
+
+The core idea is **mood-adaptive learning**.
+
+Instead of:
+
+```text
+Material → AI → Same Output
+```
+
+MoodLearn follows:
+
+```text
+Material + Learner's Current State
+                ↓
+             AI
+                ↓
+       Adapted Learning Experience
+```
+
+That makes the **learner's current state part of the learning process**.
+
+---
+
+## 📌 Project Status
+
+**Current Version:** MVP
+
+**Status:** 🚀 Active Development
+
+MoodLearn currently demonstrates the core concept of mood-adaptive note and quiz generation. Future versions can expand this into a more complete personalized learning platform.
+
+---
+
+## 🤝 Contributing
+
+Contributions and ideas are welcome.
+
+If you have an idea for improving mood-adaptive learning, feel free to:
+
+1. Fork the repository
+2. Create a new branch
+3. Make your changes
+4. Submit a pull request
+
+---
+
+## 📄 License
+
+This project is currently available for development and educational purposes.
+
+---
+
+### 💭 Final Thought
+
+**Learning isn't one-size-fits-all.**
+
+Your energy changes.
+Your focus changes.
+Your mood changes.
+
+**Your learning experience should be able to change too.**
+
+#MoodLearn #AI #ArtificialIntelligence #PersonalizedLearning #EdTech #MachineLearning #StudentProductivity
